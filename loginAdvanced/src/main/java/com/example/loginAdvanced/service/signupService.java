@@ -4,7 +4,6 @@ import com.example.loginAdvanced.Dto.responseDto;
 import com.example.loginAdvanced.Dto.signupDto;
 import com.example.loginAdvanced.dao.signupDao;
 import com.example.loginAdvanced.entity.signupEntity;
-import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +22,6 @@ public class signupService {
     @Autowired
     private passwordService passwordService;
 
-    @Transactional  // (used to rollback if any 1 method fail)
     public responseDto signup(signupDto Dto){
 
         String email = Dto.getEmail().trim().toLowerCase();  //(make the email in one standard format before checking it)
