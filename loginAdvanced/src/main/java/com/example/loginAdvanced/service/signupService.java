@@ -42,6 +42,7 @@ public class signupService {
                     user.setDob(Dto.getDob());
                     user.setCountry(Dto.getCountry());
                     user.setJoinDate(Dto.getJoin_Date());
+                    user.setRole("user");
 
 
             //password validation
@@ -59,6 +60,9 @@ public class signupService {
 
                 user.setPassword(hashPassword);
                     log.trace("data hashing successful");
+
+                user.setAcStatus(true);
+                    log.trace("signup account status set to true");
 
                     signupEntity signupResult =  signupDao.save(user);  //(saving signup data's)
                     log.trace("signup-data saving successful");

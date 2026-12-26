@@ -27,10 +27,31 @@ $("document").ready(function(){
                     type: "POST",
                     contentType: "application/json",
                     data:JSON.stringify(data),
-
                     beforeSend: function(){
                         $("#signupUser").prop("disabled",true)
                         .text("stop");
+                    },
+                    success: function(page){
+                        $.ajax({
+                            url: "/login",
+                            type: "GET",
+                            success: function(page){
+                                 $("Body").html(page);
+                                 history.pushState(null,"","/login");
+                                 }
+                        })
+                    },
+                    error: function(xhr){
+                        if(xhr.responseText.trim() === "Email already exists"){
+                            $.ajax({
+                                url: "/login",
+                                type: "GET",
+                                success: function(page){
+                                    $("Body").html(page);
+                                    history.pushState(null,"","/login");
+                                }
+                            })
+                        }
                     }
                 })
 

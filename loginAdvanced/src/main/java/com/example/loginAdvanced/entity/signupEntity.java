@@ -26,4 +26,6 @@ public class signupEntity {
     private String password;
     @Column(columnDefinition = "DATETIME(0)")
     private LocalDateTime joinDate;
+    private boolean acStatus;
+    private String role;
 }
