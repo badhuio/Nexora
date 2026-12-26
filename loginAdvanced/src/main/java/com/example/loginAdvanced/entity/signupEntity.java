@@ -1,21 +1,19 @@
 package com.example.loginAdvanced.entity;
 
-import jakarta.persistence.*;
+
+import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Getter
 @Setter
-@Entity
+@Document(collection = "users")
 public class signupEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private String id;
 
     private boolean TermsAccepted;
     private String email;
@@ -24,7 +22,6 @@ public class signupEntity {
     private LocalDate dob;
     private String country;
     private String password;
-    @Column(columnDefinition = "DATETIME(0)")
     private LocalDateTime joinDate;
     private boolean acStatus;
     private String role;
